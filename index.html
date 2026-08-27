@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Life Simulator</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#0d1726;
+    color:white;
+}
+
+header{
+    background:#16263e;
+    border-bottom:2px solid #38506e;
+    padding:12px 16px;
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+.header-main{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+header h1{
+    margin:0;
+    font-size:24px;
+}
+
+.stats{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.stat{
+    background:#233a59;
+    padding:8px 11px;
+    border-radius:9px;
+    font-size:14px;
+}
+
+#game{
+    max-width:1250px;
+    margin:auto;
+    padding:16px;
+}
+
+.city-wrap{
+    background:#17263b;
+    padding:10px;
+    border-radius:18px;
+    border:2px solid #324b68;
+}
+
+#city{
+    position:relative;
+    width:100%;
+    height:600px;
+    overflow:hidden;
+    border-radius:12px;
+    background:
+        linear-gradient(#7eb0db 0 37%, #6ca968 37% 100%);
+    border:2px solid #3a5775;
+}
+
+.road-horizontal{
+    position:absolute;
+    left:0;
+    right:0;
+    top:285px;
+    height:95px;
+    background:#3d4249;
+}
+
+.road-vertical{
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:47%;
+    width:90px;
+    background:#3d4249;
+}
+
+.road-line-h{
+    position:absolute;
+    left:0;
+    right:0;
+    top:330px;
+    height:5px;
+    background:#f2c94c;
+    opacity:.8;
+}
+
+.road-line-v{
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:calc(47% + 42px);
+    width:5px;
+    background:#f2c94c;
+    opacity:.8;
+}
+
+.sidewalk{
+    position:absolute;
+    background:#a6adb5;
+}
+
+.sidewalk-top{
+    left:0;
+    right:0;
+    top:272px;
+    height:13px;
+}
+
+.sidewalk-bottom{
+    left:0;
+    right:0;
+    top:380px;
+    height:13px;
+}
+
+.sidewalk-left{
+    top:0;
+    bottom:0;
+    left:calc(47% - 12px);
+    width:12px;
+}
+
+.sidewalk-right{
+    top:0;
+    bottom:0;
+    left:calc(47% + 90px);
+    width:12px;
+}
+
+.building{
+    position:absolute;
+    border:3px solid #4d3c28;
+    box-shadow:0 5px 10px rgba(0,0,0,.15);
+}
+
+.house{
+    left:30px;
+    top:35px;
+    width:220px;
+    height:160px;
+    background:#de9257;
+    border-radius:14px;
+}
+
+.house-roof{
+    position:absolute;
+    left:18px;
+    right:18px;
+    top:-34px;
+    height:55px;
+    background:#9e493d;
+    clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+
+.house-door{
+    position:absolute;
+    bottom:0;
+    left:84px;
+    width:50px;
+    height:74px;
+    background:#643c2b;
+    border-top-left-radius:8px;
+    border-top-right-radius:8px;
+}
+
+.house-window{
+    position:absolute;
+    width:42px;
+    height:42px;
+    background:#bde9ff;
+    border:4px solid #734633;
+    top:52px;
+}
+
+.hw1{left:25px;}
+.hw2{right:25px;}
+
+.shop{
+    right:25px;
+    top:40px;
+    width:240px;
+    height:170px;
+    background:#3b82c4;
+    border-color:#22517d;
+    border-radius:14px;
+}
+
+.shop-sign{
+    position:absolute;
+    top:15px;
+    left:18px;
+    right:18px;
+    padding:10px;
+    background:#f1c94a;
+    color:#18212c;
+    font-weight:bold;
+    text-align:center;
+    border-radius:8px;
+}
+
+.shop-door{
+    position:absolute;
+    bottom:0;
+    left:92px;
+    width:56px;
+    height:82px;
+    background:#234769;
+    border-top-left-radius:8px;
+    border-top-right-radius:8px;
+}
+
+.metro-station{
+    position:absolute;
+    bottom:30px;
+    left:29px;
+    width:220px;
+    height:115px;
+    background:#d84d57;
+    border:4px solid #8b2c34;
+    border-radius:15px;
+}
+
+.metro-sign{
+    text-align:center;
+    font-weight:bold;
+    font-size:23px;
+    padding-top:18px;
+}
+
+.metro-door{
+    position:absolute;
+    bottom:0;
+    left:80px;
+    width:60px;
+    height:48px;
+    background:#313b4b;
+    border-radius:10px 10px 0 0;
+}
+
+.car-dealer{
+    position:absolute;
+    right:30px;
+    bottom:28px;
+    width:230px;
+    height:115px;
+    background:#7b5fc5;
+    border:4px solid #493d7d;
+    border-radius:15px;
+}
+
+.dealer-sign{
+    text-align:center;
+    font-size:21px;
+    font-weight:bold;
+    padding-top:17px;
+}
+
+.tree{
+    position:absolute;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#2f8f45;
+    border:3px solid #236936;
+}
+
+.tree::after{
+    content:"";
+    position:absolute;
+    width:12px;
+    height:28px;
+    background:#704a2c;
+    left:14px;
+    top:32px;
+    border-radius:4px;
+}
+
+.t1{left:275px;top:70px;}
+.t2{left:320px;top:185px;}
+.t3{right:330px;top:245px;}
+.t4{right:270px;bottom:175px;}
+.t5{left:265px;bottom:55px;}
+
+#player{
+    position:absolute;
+    width:38px;
+    height:62px;
+    z-index:10;
+    transition:transform .05s linear;
+    pointer-events:none;
+}
+
+.player-hair{
+    position:absolute;
+    width:28px;
+    height:28px;
+    background:#2c2018;
+    border-radius:50%;
+    left:5px;
+    top:0;
+}
+
+.player-head{
+    position:absolute;
+    width:24px;
+    height:24px;
+    background:#f2c29b;
+    border-radius:50%;
+    left:7px;
+    top:5px;
+    border:2px solid #9b6a4e;
+}
+
+.player-body{
+    position:absolute;
+    width:24px;
+    height:26px;
+    background:#2b66b1;
+    left:7px;
+    top:27px;
+    border-radius:7px;
+}
+
+.player-arm-left,
+.player-arm-right{
+    position:absolute;
+    width:8px;
+    height:24px;
+    background:#f2c29b;
+    top:28px;
+    border-radius:5px;
+}
+
+.player-arm-left{left:0;}
+.player-arm-right{right:0;}
+
+.player-leg-left,
+.player-leg-right{
+    position:absolute;
+    width:8px;
+    height:21px;
+    background:#202b3a;
+    top:49px;
+    border-radius:5px;
+}
+
+.player-leg-left{left:7px;}
+.player-leg-right{right:7px;}
+
+.label{
+    position:absolute;
+    top:-23px;
+    left:-22px;
+    white-space:nowrap;
+    background:rgba(0,0,0,.7);
+    padding:3px 6px;
+    border-radius:5px;
+    font-size:11px;
+}
+
+.city-help{
+    margin-top:8px;
+    background:#203550;
+    border-radius:8px;
+    padding:9px;
+    text-align:center;
+    font-size:14px;
+}
+
+.panels{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:14px;
+    margin-top:15px;
+}
+
+.panel{
+    background:#17263b;
+    border:1px solid #304a67;
+    border-radius:14px;
+    padding:15px;
+}
+
+.panel h2{
+    margin-top:0;
+    margin-bottom:12px;
+    color:#83c9ff;
+}
+
+button{
+    width:100%;
+    border:0;
+    border-radius:9px;
+    padding:10px;
+    margin:4px 0;
+    font-size:14px;
+    cursor:pointer;
+    background:#307fc7;
+    color:white;
+}
+
+button:hover{
+    background:#4596df;
+}
+
+button:disabled{
+    background:#555;
+    cursor:not-allowed;
+}
+
+input{
+    width:100%;
+    padding:9px;
+    border-radius:8px;
+    border:0;
+    margin:5px 0 8px;
+}
+
+.product{
+    background:#223b59;
+    padding:10px;
+    border-radius:9px;
+    margin-bottom:8px;
+}
+
+.product.locked{
+    opacity:.45;
+}
+
+.bar{
+    width:100%;
+    height:14px;
+    background:#313f52;
+    border-radius:10px;
+    overflow:hidden;
+    margin:6px 0 10px;
+}
+
+.fill{
+    height:100%;
+    width:100%;
+    background:#51c26b;
+    transition:width .2s;
+}
+
+.health-fill{
+    background:#e65a61;
+}
+
+.log{
+    height:190px;
+    overflow:auto;
+    background:#0d1624;
+    border-radius:8px;
+    padding:9px;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.notice{
+    background:#244a36;
+    padding:9px;
+    border-radius:8px;
+    margin-top:8px;
+}
+
+.small{
+    font-size:13px;
+    color:#c8d5e2;
+}
+
+.action-title{
+    font-weight:bold;
+    margin-bottom:4px;
+}
+
+@media(max-width:700px){
+    header h1{
+        font-size:20px;
+    }
+
+    #city{
+        height:500px;
+    }
+
+    .house{
+        left:15px;
+        width:165px;
+        height:130px;
+    }
+
+    .shop{
+        right:15px;
+        width:180px;
+        height:140px;
+    }
+
+    .metro-station{
+        left:15px;
+        width:175px;
+    }
+
+    .car-dealer{
+        right:15px;
+        width:190px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-main">
+        <h1>🏙️ Business Life Simulator</h1>
+
+        <div class="stats">
+            <div class="stat">💰 ₹<span id="money">10000</span></div>
+            <div class="stat">📅 Day <span id="day">1</span></div>
+            <div class="stat">🕐 <span id="clock">08:00</span></div>
+            <div class="stat">⭐ Level <span id="level">1</span></div>
+            <div class="stat">📍 <span id="currentLocation">Home</span></div>
+        </div>
+    </div>
+</header>
+
+<div id="game">
+
+    <div class="city-wrap">
+        <div id="city">
+
+            <div class="road-horizontal"></div>
+            <div class="road-vertical"></div>
+
+            <div class="road-line-h"></div>
+            <div class="road-line-v"></div>
+
+            <div class="sidewalk sidewalk-top"></div>
+            <div class="sidewalk sidewalk-bottom"></div>
+            <div class="sidewalk sidewalk-left"></div>
+            <div class="sidewalk sidewalk-right"></div>
+
+            <div class="building house">
+                <div class="house-roof"></div>
+                <div class="house-window hw1"></div>
+                <div class="house-window hw2"></div>
+                <div class="house-door"></div>
+            </div>
+
+            <div class="building shop">
+                <div class="shop-sign">🏪 MY SHOP</div>
+                <div class="shop-door"></div>
+            </div>
+
+            <div class="metro-station">
+                <div class="metro-sign">🚇 METRO STATION</div>
+                <div class="metro-door"></div>
+            </div>
+
+            <div class="car-dealer">
+                <div class="dealer-sign">🚗 CAR DEALERSHIP</div>
+            </div>
+
+            <div class="tree t1"></div>
+            <div class="tree t2"></div>
+            <div class="tree t3"></div>
+            <div class="tree t4"></div>
+            <div class="tree t5"></div>
+
+            <div id="player">
+                <div class="label">YOU</div>
+                <div class="player-hair"></div>
+                <div class="player-head"></div>
+                <div class="player-body"></div>
+                <div class="player-arm-left"></div>
+                <div class="player-arm-right"></div>
+                <div class="player-leg-left"></div>
+                <div class="player-leg-right"></div>
+            </div>
+
+        </div>
+
+        <div class="city-help">
+            🎮 <b>W A S D</b> = Move &nbsp; | &nbsp;
+            <b>Shift</b> = Run &nbsp; | &nbsp;
+            🏠 House, 🏪 Shop, 🚇 Metro aur 🚗 Dealer par jaakar actions use karo
+        </div>
+    </div>
+
+    <div class="panels">
+
+        <!-- PLAYER -->
+        <div class="panel">
+            <h2>👤 Player</h2>
+
+            <div class="action-title">⚡ Energy</div>
+            <div class="bar">
+                <div id="energyBar" class="fill"></div>
+            </div>
+            <div id="energyText">100 / 100</div>
+
+            <br>
+
+            <div class="action-title">❤️ Health</div>
+            <div class="bar">
+                <div id="healthBar" class="fill health-fill"></div>
+            </div>
+            <div id="healthText">100 / 100</div>
+
+            <br>
+
+            <p>🍱 Cooked Food: <b id="food">0</b></p>
+            <p>⭐ Customer Satisfaction: <b id="satisfaction">70</b>%</p>
+            <p>🚗 Current Car: <b id="carName">Walking</b></p>
+
+            <button onclick="sleep()">🛏️ Sleep</button>
+            <button onclick="cook()">🍳 Cook Food</button>
+            <button onclick="eat()">🍽️ Eat Food</button>
+        </div>
+
+        <!-- TRAVEL -->
+        <div class="panel">
+            <h2>🗺️ Travel</h2>
+
+            <p class="small">
+                Ghar aur shop door hain. Character ko khud chala kar jao.
+            </p>
+
+            <button onclick="goHome()">🏠 Travel to Home</button>
+            <button onclick="goShop()">🏪 Travel to Shop</button>
+            <button onclick="takeMetro()">🚇 Metro — ₹50</button>
+            <button onclick="driveCar()">🚗 Drive Car</button>
+
+            <div class="notice">
+                🚶 Walking: free, but slow<br>
+                🚇 Metro: ₹50, fast<br>
+                🚗 Car: fastest
+            </div>
+        </div>
+
+        <!-- BUSINESS -->
+        <div class="panel">
+            <h2>🏪 Business</h2>
+
+            <p>🏢 Shop Level: <b id="shopLevel">1</b></p>
+            <p>👨‍💼 Employees: <b id="employees">0</b></p>
+            <p>📢 Ad Campaigns: <b id="advertising">0</b></p>
+            <p>👥 Customers Today: <b id="customers">0</b></p>
+
+            <button onclick="upgradeShop()">🏢 Upgrade Shop</button>
+            <button onclick="hireEmployee()">👨‍💼 Hire Employee — ₹1000</button>
+            <button onclick="advertise()">📢 Advertising — ₹500</button>
+            <button onclick="openShop()">🛒 Open Shop for Customers</button>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="panel">
+            <h2>📦 Products</h2>
+            <div id="products"></div>
+        </div>
+
+        <!-- FINANCE -->
+        <div class="panel">
+            <h2>📊 Finance</h2>
+
+            <p>💵 Revenue Today: ₹<b id="revenue">0</b></p>
+            <p>💸 Expenses Today: ₹<b id="expenses">0</b></p>
+            <p>📈 Profit Today: ₹<b id="profit">0</b></p>
+            <p>💰 Total Cash: ₹<b id="cashFinance">10000</b></p>
+
+            <button onclick="nextDay()">🌙 End Day</button>
+        </div>
+
+        <!-- HOUSE -->
+        <div class="panel">
+            <h2>🏠 House</h2>
+
+            <p>🏠 House Level: <b id="houseLevel">1</b></p>
+            <p>🛏️ Sleep restores energy.</p>
+            <p>🍳 Cooking costs ₹50 per meal.</p>
+
+            <button onclick="upgradeHouse()">🏠 Upgrade House</button>
+
+            <div class="small">
+                Bigger house = more comfortable life.
+            </div>
+        </div>
+
+        <!-- CARS -->
+        <div class="panel">
+            <h2>🚗 Cars</h2>
+
+            <div id="cars"></div>
+        </div>
+
+        <!-- UNLOCKS -->
+        <div class="panel">
+            <h2>🔓 Unlocks</h2>
+            <div id="unlocks"></div>
+        </div>
+
+        <!-- ACTIVITY -->
+        <div class="panel">
+            <h2>📜 Activity</h2>
+            <div id="log" class="log"></div>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+
+/* =========================
+   GAME STATE
+========================= */
+
+let money = 10000;
+
+let day = 1;
+let hour = 8;
+let minute = 0;
+
+let energy = 100;
+let health = 100;
+let food = 0;
+
+let level = 1;
+
+let shopLevel = 1;
+let houseLevel = 1;
+
+let employees = 0;
+let advertising = 0;
+
+let satisfaction = 70;
+
+let revenue = 0;
+let expenses = 0;
+let customers = 0;
+
+let location = "Home";
+
+let playerX = 130;
+let playerY = 235;
+
+let speed = 2.7;
+let running = false;
+
+let carIndex = 0;
+
+let products = [
+    {
+        name:"🥤 Cold Drink",
+        buy:20,
+        price:35,
+        stock:15,
+        unlock:1
+    },
+    {
+        name:"🍪 Biscuits",
+        buy:15,
+        price:30,
+        stock:15,
+        unlock:1
+    },
+    {
+        name:"👕 T-Shirt",
+        buy:200,
+        price:350,
+        stock:0,
+        unlock:2
+    },
+    {
+        name:"🎧 Headphones",
+        buy:1000,
+        price:1500,
+        stock:0,
+        unlock:3
+    },
+    {
+        name:"📱 Smartphone",
+        buy:7000,
+        price:8500,
+        stock:0,
+        unlock:4
+    },
+    {
+        name:"🍔 Burger",
+        buy:80,
+        price:150,
+        stock:0,
+        unlock:5
+    }
+];
+
+let cars = [
+    {
+        name:"Walking",
+        price:0,
+        speed:2.7,
+        unlock:1,
+        owned:true
+    },
+    {
+        name:"🚗 Small Car",
+        price:5000,
+        speed:5,
+        unlock:2,
+        owned:false
+    },
+    {
+        name:"🚙 SUV",
+        price:15000,
+        speed:6.5,
+        unlock:4,
+        owned:false
+    },
+    {
+        name:"🏎️ Sports Car",
+        price:35000,
+        speed:8,
+        unlock:6,
+        owned:false
+    }
+];
+
+const keys = {};
+
+const player = document.getElementById("player");
+const city = document.getElementById("city");
+
+
+/* =========================
+   KEYBOARD
+========================= */
+
+document.addEventListener("keydown", e => {
+
+    keys[e.key.toLowerCase()] = true;
+
+    if(e.key === "Shift")
+        running = true;
+
+});
+
+document.addEventListener("keyup", e => {
+
+    keys[e.key.toLowerCase()] = false;
+
+    if(e.key === "Shift")
+        running = false;
+
+});
+
+
+/* =========================
+   PLAYER MOVEMENT
+========================= */
+
+function gameLoop(){
+
+    let dx = 0;
+    let dy = 0;
+
+    if(keys["w"] || keys["arrowup"])
+        dy -= 1;
+
+    if(keys["s"] || keys["arrowdown"])
+        dy += 1;
+
+    if(keys["a"] || keys["arrowleft"])
+        dx -= 1;
+
+    if(keys["d"] || keys["arrowright"])
+        dx += 1;
+
+    if(dx !== 0 || dy !== 0){
+
+        if(energy > 0){
+
+            let moveSpeed = running ? speed + 2 : speed;
+
+            playerX += dx * moveSpeed;
+            playerY += dy * moveSpeed;
+
+            energy -= running ? 0.08 : 0.035;
+
+            advanceTime(running ? 0.07 : 0.04);
+
+        }
+
+    }
+
+    keepPlayerInside();
+    drawPlayer();
+
+    requestAnimationFrame(gameLoop);
+
+}
+
+
+function keepPlayerInside(){
+
+    const width = city.clientWidth;
+    const height = city.clientHeight;
+
+    playerX =
+        Math.max(10,Math.min(width-48,playerX));
+
+    playerY =
+        Math.max(10,Math.min(height-75,playerY));
+
+}
+
+
+function drawPlayer(){
+
+    player.style.left = playerX + "px";
+    player.style.top = playerY + "px";
+
+}
+
+
+function advanceTime(amount){
+
+    minute += amount;
+
+    while(minute >= 60){
+
+        minute -= 60;
+        hour++;
+
+    }
+
+    if(hour >= 24){
+
+        hour = 0;
+        minute = 0;
+
+        nextDay();
+
+    }
+
+    update();
+
+}
+
+
+/* =========================
+   LOCATION
+========================= */
+
+function setLocation(name){
+
+    location = name;
+
+    update();
+
+}
+
+
+function detectLocation(){
+
+    const home =
+        distanceTo(130,150);
+
+    const shop =
+        distanceTo(city.clientWidth-140,150);
+
+    const metro =
+        distanceTo(130,city.clientHeight-90);
+
+    const dealer =
+        distanceTo(city.clientWidth-130,city.clientHeight-90);
+
+    if(home < 95){
+
+        location = "Home";
+
+    }
+    else if(shop < 105){
+
+        location = "Shop";
+
+    }
+    else if(metro < 100){
+
+        location = "Metro Station";
+
+    }
+    else if(dealer < 100){
+
+        location = "Car Dealership";
+
+    }
+    else{
+
+        location = "City";
+
+    }
+
+}
+
+
+function distanceTo(x,y){
+
+    return Math.sqrt(
+        Math.pow(playerX-x,2)+
+        Math.pow(playerY-y,2)
+    );
+
+}
+
+
+/* =========================
+   TRAVEL
+========================= */
+
+function goHome(){
+
+    playerX = 125;
+    playerY = 125;
+
+    location = "Home";
+
+    advanceTime(2);
+
+    logMessage("🏠 You returned home.");
+
+}
+
+
+function goShop(){
+
+    let minutes = 35;
+
+    if(carIndex > 0){
+
+        minutes = 8;
+
+    }
+
+    playerX = city.clientWidth-145;
+    playerY = 145;
+
+    location = "Shop";
+
+    advanceTime(minutes);
+
+    energy -= 5;
+
+    logMessage(
+        "🏪 You reached the shop. Travel time: "
+        + minutes +
+        " minutes."
+    );
+
+    update();
+
+}
+
+
+function takeMetro(){
+
+    if(money < 50){
+
+        logMessage("❌ You need ₹50 for the metro.");
+
+        return;
+
+    }
+
+    money -= 50;
+    expenses += 50;
+
+    energy -= 4;
+
+    playerX = city.clientWidth-145;
+    playerY = 145;
+
+    location = "Shop";
+
+    advanceTime(12);
+
+    logMessage("🚇 Metro used. ₹50 spent. You reached the shop quickly.");
+
+    update();
+
+}
+
+
+function driveCar(){
+
+    if(carIndex === 0){
+
+        logMessage("🚗 First buy a car from the dealership.");
+
+        return;
+
+    }
+
+    playerX = city.clientWidth-145;
+    playerY = 145;
+
+    location = "Shop";
+
+    advanceTime(7);
+
+    energy -= 2;
+
+    logMessage("🚗 You drove your car to the shop.");
+
+    update();
+
+}
+
+
+/* =========================
+   HOUSE
+========================= */
+
+function sleep(){
+
+    if(location !== "Home"){
+
+        logMessage("🛏️ Go to your house first.");
+
+        return;
+
+    }
+
+    day++;
+
+    hour = 8;
+    minute = 0;
+
+    energy = 100;
+    health = Math.min(100,health+20);
+
+    revenue = 0;
+    expenses = 0;
+    customers = 0;
+
+    satisfaction =
+        Math.min(100,satisfaction+2);
+
+    logMessage("😴 You slept. New day started.");
+
+    randomDailyExpenses();
+
+    update();
+
+}
+
+
+function cook(){
+
+    if(location !== "Home"){
+
+        logMessage("🍳 Cooking is available at home.");
+
+        return;
+
+    }
+
+    if(money < 50){
+
+        logMessage("❌ You need ₹50 for ingredients.");
+
+        return;
+
+    }
+
+    money -= 50;
+    expenses += 50;
+
+    food++;
+
+    energy -= 5;
+
+    advanceTime(20);
+
+    logMessage("🍳 You cooked a meal.");
+
+    update();
+
+}
+
+
+function eat(){
+
+    if(location !== "Home"){
+
+        logMessage("🍽️ Go home to eat.");
+
+        return;
+
+    }
+
+    if(food <= 0){
+
+        logMessage("❌ No cooked food available.");
+
+        return;
+
+    }
+
+    food--;
+
+    energy =
+        Math.min(100,energy+35);
+
+    health =
+        Math.min(100,health+10);
+
+    logMessage("🍽️ You ate your food. Energy restored.");
+
+    update();
+
+}
+
+
+function upgradeHouse(){
+
+    const cost =
+        houseLevel * 5000;
+
+    if(money < cost){
+
+        logMessage(
+            "❌ House upgrade costs ₹" +
+            cost
+        );
+
+        return;
+
+    }
+
+    money -= cost;
+    expenses += cost;
+
+    houseLevel++;
+
+    health =
+        Math.min(100,health+10);
+
+    logMessage(
+        "🏠 House upgraded to Level " +
+        houseLevel +
+        "."
+    );
+
+    update();
+
+}
+
+
+/* =========================
+   BUSINESS
+========================= */
+
+function upgradeShop(){
+
+    const cost =
+        shopLevel * 2500;
+
+    if(money < cost){
+
+        logMessage(
+            "❌ Shop upgrade costs ₹" +
+            cost
+        );
+
+        return;
+
+    }
+
+    money -= cost;
+    expenses += cost;
+
+    shopLevel++;
+
+    satisfaction =
+        Math.min(100,satisfaction+5);
+
+    logMessage(
+        "🏢 Shop upgraded to Level " +
+        shopLevel
+    );
+
+    checkLevel();
+
+    update();
+
+}
+
+
+function hireEmployee(){
+
+    if(location !== "Shop"){
+
+        logMessage("👨‍💼 Go to your shop to hire/manage employees.");
+
+        return;
+
+    }
+
+    if(money < 1000){
+
+        logMessage("❌ You need ₹1000.");
+
+        return;
+
+    }
+
+    money -= 1000;
+    expenses += 1000;
+
+    employees++;
+
+    logMessage(
+        "👨‍💼 New employee hired."
+    );
+
+    checkLevel();
+
+    update();
+
+}
+
+
+function advertise(){
+
+    if(location !== "Shop"){
+
+        logMessage("📢 Advertising is managed from your shop.");
+
+        return;
+
+    }
+
+    if(money < 500){
+
+        logMessage("❌ You need ₹500.");
+
+        return;
+
+    }
+
+    money -= 500;
+    expenses += 500;
+
+    advertising++;
+
+    satisfaction =
+        Math.min(100,satisfaction+2);
+
+    logMessage(
+        "📢 Advertising campaign started."
+    );
+
+    update();
+
+}
+
+
+function openShop(){
+
+    if(location !== "Shop"){
+
+        logMessage("🏪 You need to be at your shop.");
+
+        return;
+
+    }
+
+    let available =
+        products.filter(
+            p => p.stock > 0 && p.unlock <= level
+        );
+
+    if(available.length === 0){
+
+        logMessage(
+            "❌ Your shelves are empty. Buy stock first."
+        );
+
+        return;
+
+    }
+
+    let customerCount =
+        Math.floor(
+            3 +
+            shopLevel * 2 +
+            employees * 2 +
+            advertising * 3 +
+            satisfaction / 20 +
+            Math.random()*5
+        );
+
+    let soldCount = 0;
+
+    for(let i=0;i<customerCount;i++){
+
+        let stockProducts =
+            products.filter(
+                p => p.stock > 0 && p.unlock <= level
+            );
+
+        if(stockProducts.length === 0)
+            break;
+
+        let product =
+            stockProducts[
+                Math.floor(
+                    Math.random()*stockProducts.length
+                )
+            ];
+
+        let priceFactor =
+            product.price /
+            Math.max(1,product.buy);
+
+        let buyChance =
+            satisfaction >= 80 ? 0.9 :
+            satisfaction >= 60 ? 0.72 :
+            satisfaction >= 40 ? 0.55 :
+            0.35;
+
+        if(priceFactor > 3)
+            buyChance *= 0.55;
+
+        if(Math.random() <= buyChance){
+
+            product.stock--;
+
+            money += product.price;
+            revenue += product.price;
+
+            customers++;
+            soldCount++;
+
+        }
+
+    }
+
+    let profit =
+        revenue-expenses;
+
+    if(soldCount > 0){
+
+        satisfaction =
+            Math.min(
+                100,
+                satisfaction + Math.min(4,soldCount/4)
+            );
+
+        logMessage(
+            "👥 Shop open! " +
+            soldCount +
+            " products sold."
+        );
+
+    }else{
+
+        satisfaction =
+            Math.max(0,satisfaction-2);
+
+        logMessage(
+            "😕 Few customers bought something today."
+        );
+
+    }
+
+    checkLevel();
+
+    update();
+
+}
+
+
+/* =========================
+   PRODUCTS
+========================= */
+
+function buyProduct(index){
+
+    const p = products[index];
+
+    if(p.unlock > level){
+
+        logMessage("🔒 Product locked.");
+
+        return;
+
+    }
+
+    if(location !== "Shop"){
+
+        logMessage("📦 Stock buying is done at your shop.");
+
+        return;
+
+    }
+
+    if(money < p.buy){
+
+        logMessage(
+            "❌ Not enough cash for " +
+            p.name
+        );
+
+        return;
+
+    }
+
+    money -= p.buy;
+    expenses += p.buy;
+
+    p.stock++;
+
+    logMessage(
+        "📦 Bought 1 " +
+        p.name +
+        " for ₹" +
+        p.buy
+    );
+
+    update();
+
+}
+
+
+function sellProduct(index){
+
+    const p = products[index];
+
+    if(location !== "Shop"){
+
+        logMessage("💰 Go to shop to sell products.");
+
+        return;
+
+    }
+
+    if(p.stock <= 0){
+
+        logMessage("❌ No stock.");
+
+        return;
+
+    }
+
+    p.stock--;
+
+    money += p.price;
+
+    revenue += p.price;
+
+    customers++;
+
+    satisfaction =
+        Math.min(100,satisfaction+1);
+
+    energy -= 2;
+
+    advanceTime(3);
+
+    logMessage(
+        "💰 Sold 1 " +
+        p.name +
+        " for ₹" +
+        p.price
+    );
+
+    checkLevel();
+
+    update();
+
+}
+
+
+function changePrice(index){
+
+    const p =
+        products[index];
+
+    if(p.unlock > level)
+        return;
+
+    let value =
+        prompt(
+            "New selling price for " +
+            p.name +
+            "\nCurrent price: ₹" +
+            p.price
+        );
+
+    if(value === null)
+        return;
+
+    let newPrice =
+        Number(value);
+
+    if(!Number.isFinite(newPrice) || newPrice <= 0){
+
+        logMessage("❌ Invalid price.");
+
+        return;
+
+    }
+
+    p.price =
+        Math.floor(newPrice);
+
+    logMessage(
+        "🏷️ New price for " +
+        p.name +
+        ": ₹" +
+        p.price
+    );
+
+    update();
+
+}
+
+
+/* =========================
+   CARS
+========================= */
+
+function buyCar(index){
+
+    const car = cars[index];
+
+    if(car.owned){
+
+        carIndex = index;
+
+        speed = car.speed;
+
+        logMessage(
+            "🚗 " +
+            car.name +
+            " selected."
+        );
+
+        update();
+
+        return;
+
+    }
+
+    if(level < car.unlock){
+
+        logMessage(
+            "🔒 Unlocks at Level " +
+            car.unlock
+        );
+
+        return;
+
+    }
+
+    if(money < car.price){
+
+        logMessage(
+            "❌ You need ₹" +
+            car.price
+        );
+
+        return;
+
+    }
+
+    money -= car.price;
+    expenses += car.price;
+
+    car.owned = true;
+    carIndex = index;
+
+    speed = car.speed;
+
+    logMessage(
+        "🚗 Purchased " +
+        car.name +
+        "!"
+    );
+
+    update();
+
+}
+
+
+/* =========================
+   LEVEL SYSTEM
+========================= */
+
+function checkLevel(){
+
+    let needed =
+        level * 12;
+
+    if(customers >= needed){
+
+        level++;
+
+        logMessage(
+            "🎉 LEVEL UP! You reached Level " +
+            level
+        );
+
+        if(level === 2)
+            logMessage(
+                "🔓 T-Shirt + Small Car unlocked!"
+            );
+
+        if(level === 3)
+            logMessage(
+                "🔓 Headphones unlocked!"
+            );
+
+        if(level === 4)
+            logMessage(
+                "🔓 Smartphone + SUV unlocked!"
+            );
+
+        if(level === 5)
+            logMessage(
+                "🔓 Burger business unlocked!"
+            );
+
+        if(level === 6)
+            logMessage(
+                "🔓 Sports Car unlocked!"
+            );
+
+    }
+
+}
+
+
+/* =========================
+   DAY SYSTEM
+========================= */
+
+function randomDailyExpenses(){
+
+    let employeeCost =
+        employees * 150;
+
+    let businessMaintenance =
+        Math.max(0,shopLevel-1)*75;
+
+    let dailyCost =
+        employeeCost +
+        businessMaintenance;
+
+    if(dailyCost > 0){
+
+        money -= dailyCost;
+        expenses += dailyCost;
+
+        logMessage(
+            "💸 Daily expenses: ₹" +
+            dailyCost
+        );
+
+    }
+
+}
+
+
+/* =========================
+   UI
+========================= */
+
+function update(){
+
+    detectLocation();
+
+    document.getElementById("money").innerText =
+        Math.max(0,Math.floor(money));
+
+    document.getElementById("cashFinance").innerText =
+        Math.max(0,Math.floor(money));
+
+    document.getElementById("day").innerText =
+        day;
+
+    document.getElementById("clock").innerText =
+        formatTime();
+
+    document.getElementById("level").innerText =
+        level;
+
+    document.getElementById("currentLocation").innerText =
+        location;
+
+    document.getElementById("energyBar").style.width =
+        Math.max(0,energy) + "%";
+
+    document.getElementById("healthBar").style.width =
+        Math.max(0,health) + "%";
+
+    document.getElementById("energyText").innerText =
+        Math.max(0,Math.floor(energy)) + " / 100";
+
+    document.getElementById("healthText").innerText =
+        Math.max(0,Math.floor(health)) + " / 100";
+
+    document.getElementById("food").innerText =
+        food;
+
+    document.getElementById("satisfaction").innerText =
+        Math.floor(satisfaction);
+
+    document.getElementById("shopLevel").innerText =
+        shopLevel;
+
+    document.getElementById("houseLevel").innerText =
+        houseLevel;
+
+    document.getElementById("employees").innerText =
+        employees;
+
+    document.getElementById("advertising").innerText =
+        advertising;
+
+    document.getElementById("customers").innerText =
+        customers;
+
+    document.getElementById("revenue").innerText =
+        Math.floor(revenue);
+
+    document.getElementById("expenses").innerText =
+        Math.floor(expenses);
+
+    document.getElementById("profit").innerText =
+        Math.floor(revenue-expenses);
+
+    document.getElementById("carName").innerText =
+        cars[carIndex].name;
+
+    renderProducts();
+    renderCars();
+    renderUnlocks();
+
+}
+
+
+function formatTime(){
+
+    return String(Math.floor(hour)).padStart(2,"0")
+        + ":" +
+        String(Math.floor(minute)).padStart(2,"0");
+
+}
+
+
+function renderProducts(){
+
+    const box =
+        document.getElementById("products");
+
+    box.innerHTML = "";
+
+    products.forEach((p,index)=>{
+
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "product " +
+            (p.unlock > level ? "locked":"");
+
+        if(p.unlock > level){
+
+            div.innerHTML =
+                "🔒 <b>" +
+                p.name +
+                "</b><br>" +
+                "Unlocks at Level " +
+                p.unlock;
+
+        }else{
+
+            div.innerHTML = `
+                <b>${p.name}</b>
+                <br>
+                Buy: ₹${p.buy}
+                <br>
+                Sell: ₹${p.price}
+                <br>
+                Stock: ${p.stock}
+
+                <button onclick="buyProduct(${index})">
+                    📦 Buy Stock
+                </button>
+
+                <button onclick="sellProduct(${index})">
+                    💰 Sell 1
+                </button>
+
+                <button onclick="changePrice(${index})">
+                    🏷️ Set Price
+                </button>
+            `;
+
+        }
+
+        box.appendChild(div);
+
+    });
+
+}
+
+
+function renderCars(){
+
+    const box =
+        document.getElementById("cars");
+
+    box.innerHTML = "";
+
+    cars.forEach((car,index)=>{
+
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "product " +
+            (car.unlock > level ? "locked":"");
+
+        if(car.unlock > level){
+
+            div.innerHTML =
+                "🔒 " +
+                car.name +
+                "<br>Unlocks at Level " +
+                car.unlock;
+
+        }else{
+
+            div.innerHTML = `
+                <b>${car.name}</b>
+                <br>
+                Price: ${
+                    car.price === 0
+                    ? "Free"
+                    : "₹"+car.price
+                }
+                <br>
+                Speed: ${car.speed}
+                <br>
+                ${
+                    car.owned
+                    ? "✅ Owned"
+                    : "❌ Not Owned"
+                }
+
+                <button onclick="buyCar(${index})">
+                    ${
+                        car.owned
+                        ? "🚗 Use Car"
+                        : "💰 Buy Car"
+                    }
+                </button>
+            `;
+
+        }
+
+        box.appendChild(div);
+
+    });
+
+}
+
+
+function renderUnlocks(){
+
+    const box =
+        document.getElementById("unlocks");
+
+    box.innerHTML = `
+
+        <p>✅ Level ${level}</p>
+
+        <p>
+            ${
+                level >= 2
+                ? "✅ 👕 T-Shirt + 🚗 Small Car"
+                : "🔒 👕 T-Shirt + 🚗 Small Car — Level 2"
+            }
+        </p>
+
+        <p>
+            ${
+                level >= 3
+                ? "✅ 🎧 Headphones"
+                : "🔒 🎧 Headphones — Level 3"
+            }
+        </p>
+
+        <p>
+            ${
+                level >= 4
+                ? "✅ 📱 Smartphone + 🚙 SUV"
+                : "🔒 📱 Smartphone + 🚙 SUV — Level 4"
+            }
+        </p>
+
+        <p>
+            ${
+                level >= 5
+                ? "✅ 🍔 Burger Business"
+                : "🔒 🍔 Burger Business — Level 5"
+            }
+        </p>
+
+        <p>
+            ${
+                level >= 6
+                ? "✅ 🏎️ Sports Car"
+                : "🔒 🏎️ Sports Car — Level 6"
+            }
+        </p>
+    `;
+
+}
+
+
+function logMessage(message){
+
+    const box =
+        document.getElementById("log");
+
+    box.innerHTML =
+        "• " +
+        message +
+        "<br>" +
+        box.innerHTML;
+
+}
+
+
+/* =========================
+   END DAY
+========================= */
+
+function nextDay(){
+
+    let shopProfit =
+        revenue-expenses;
+
+    if(shopProfit > 0){
+
+        satisfaction =
+            Math.min(
+                100,
+                satisfaction+3
+            );
+
+    }else{
+
+        satisfaction =
+            Math.max(
+                0,
+                satisfaction-2
+            );
+
+    }
+
+    randomDailyExpenses();
+
+    day++;
+
+    hour = 8;
+    minute = 0;
+
+    energy =
+        Math.max(30,energy);
+
+    revenue = 0;
+    expenses = 0;
+    customers = 0;
+
+    health =
+        Math.min(
+            100,
+            health+5
+        );
+
+    logMessage(
+        "🌅 Day " +
+        day +
+        " started."
+    );
+
+    update();
+
+}
+
+
+/* =========================
+   AUTO DETECTION
+========================= */
+
+setInterval(()=>{
+
+    detectLocation();
+    update();
+
+},500);
+
+
+/* =========================
+   START
+========================= */
+
+logMessage(
+    "🎮 Welcome! You start with ₹10,000."
+);
+
+logMessage(
+    "🏠 Your house is far from the shop."
+);
+
+logMessage(
+    "🚶 Use WASD to move your human character."
+);
+
+logMessage(
+    "🚇 Metro costs ₹50 and is faster."
+);
+
+logMessage(
+    "🏪 Build your business and become a tycoon!"
+);
+
+update();
+drawPlayer();
+gameLoop();
+
+</script>
+
+</body>
+</html>
